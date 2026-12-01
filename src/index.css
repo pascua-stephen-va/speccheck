@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-background: var(--sc-background);
+  --color-surface-container-lowest: var(--sc-surface-lowest);
+  --color-surface-container-low: var(--sc-surface-low);
+  --color-surface-container: var(--sc-surface);
+  --color-surface-container-high: var(--sc-surface-high);
+  --color-surface-container-highest: var(--sc-surface-highest);
+  --color-surface-bright: var(--sc-surface-bright);
+
+  --color-on-surface: var(--sc-on-surface);
+  --color-on-surface-variant: var(--sc-on-surface-variant);
+  --color-outline: var(--sc-outline);
+  --color-outline-variant: var(--sc-outline-variant);
+
+  --color-primary: var(--sc-primary);
+  --color-primary-fixed: var(--sc-primary-fixed);
+  --color-primary-container: var(--sc-primary-container);
+  --color-on-primary: var(--sc-on-primary);
+  --color-on-primary-container: var(--sc-on-primary-container);
+
+  --color-secondary: var(--sc-secondary);
+  --color-secondary-container: var(--sc-secondary-container);
+  --color-on-secondary-container: var(--sc-on-secondary-container);
+
+  --color-tertiary: var(--sc-tertiary);
+  --color-tertiary-container: var(--sc-tertiary-container);
+  --color-on-tertiary: var(--sc-on-tertiary);
+
+  --color-error: var(--sc-error);
+  --color-surface-tint: var(--sc-surface-tint);
+}
+
+:root {
+  color-scheme: light;
+
+  --sc-background: #f1f5f9;
+  --sc-surface-lowest: #ffffff;
+  --sc-surface-low: #ffffff;
+  --sc-surface: #f8fafc;
+  --sc-surface-high: #e2e8f0;
+  --sc-surface-highest: #cbd5e1;
+  --sc-surface-bright: #e2e8f0;
+
+  --sc-on-surface: #0f172a;
+  --sc-on-surface-variant: #475569;
+  --sc-outline: #64748b;
+  --sc-outline-variant: #94a3b8;
+
+  --sc-primary: #0284c7;
+  --sc-primary-fixed: #0369a1;
+  --sc-primary-container: #00d2e0;
+  --sc-on-primary: #ffffff;
+  --sc-on-primary-container: #002a30;
+
+  --sc-secondary: #4338ca;
+  --sc-secondary-container: #2563eb;
+  --sc-on-secondary-container: #f8fafc;
+
+  --sc-tertiary: #059669;
+  --sc-tertiary-container: #10b981;
+  --sc-on-tertiary: #ffffff;
+
+  --sc-error: #dc2626;
+  --sc-surface-tint: #0284c7;
+}
+
+.dark {
+  color-scheme: dark;
+  --sc-background: #10131a;
+  --sc-surface-lowest: #0b0e14;
+  --sc-surface-low: #191c22;
+  --sc-surface: #1d2026;
+  --sc-surface-high: #272a31;
+  --sc-surface-highest: #32353c;
+  --sc-surface-bright: #363940;
+
+  --sc-on-surface: #e1e2eb;
+  --sc-on-surface-variant: #b9cacb;
+  --sc-outline: #849495;
+  --sc-outline-variant: #3b494b;
+
+  --sc-primary: #dbfcff;
+  --sc-primary-fixed: #7df4ff;
+  --sc-primary-container: #00f0ff;
+  --sc-on-primary: #00363a;
+  --sc-on-primary-container: #004f54;
+
+  --sc-secondary: #b0c6ff;
+  --sc-secondary-container: #0068ed;
+  --sc-on-secondary-container: #f2f3ff;
+
+  --sc-tertiary: #dbffde;
+  --sc-tertiary-container: #34f885;
+  --sc-on-tertiary: #003918;
+
+  --sc-error: #ffb4ab;
+  --sc-surface-tint: #00dbe9;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--sc-background);
+    color: var(--sc-on-surface);
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin scrollbars for nav/tables */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Border & shadow elevation rules (motion transforms are handled by Framer Motion) */
+.sc-card {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dark .sc-card {
+  border-color: rgba(59, 73, 75, 0.38);
+}
+
+.sc-card:hover {
+  box-shadow: 0 14px 30px -10px rgba(2, 132, 199, 0.14),
+    0 0 0 1px rgba(2, 132, 199, 0.28);
+  border-color: rgba(2, 132, 199, 0.42);
+}
+
+.dark .sc-card:hover {
+  box-shadow: 0 16px 36px -12px rgba(0, 240, 255, 0.14),
+    0 0 0 1px rgba(0, 240, 255, 0.28);
+  border-color: rgba(0, 240, 255, 0.36);
+}
+
+.sc-chip {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.dark .sc-chip {
+  border-color: rgba(59, 73, 75, 0.34);
+}
+
+.sc-chip:hover {
+  border-color: rgba(2, 132, 199, 0.48);
+  box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.16);
+}
+
+.dark .sc-chip:hover {
+  border-color: rgba(0, 240, 255, 0.42);
+  box-shadow: 0 4px 12px -2px rgba(0, 240, 255, 0.22);
+}
+
+@keyframes gaugeShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gauge-shimmer {
+  background-size: 200% 100%;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: gaugeShimmer 3s infinite linear;
+}
+
+@keyframes statusGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 4px rgba(52, 248, 133, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(52, 248, 133, 0.8);
+  }
+}
+
+.badge-glow-green {
+  animation: statusGlow 2.4s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gauge-shimmer,
+  .badge-glow-green {
+    animation: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding-top: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

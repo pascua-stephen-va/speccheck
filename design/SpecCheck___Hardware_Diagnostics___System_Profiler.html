@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>SpecCheck // Core Hardware Diagnostics &amp; System Profiler • specs.webvi.be</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-tertiary-container": "#006e35",
+          "on-error-container": "#ffdad6",
+          "on-error": "#690005",
+          "outline": "#849495",
+          "on-secondary-fixed": "#001945",
+          "tertiary-fixed-dim": "#00e475",
+          "outline-variant": "#3b494b",
+          "on-tertiary": "#003918",
+          "on-secondary-fixed-variant": "#00429b",
+          "on-tertiary-fixed": "#00210b",
+          "primary": "#dbfcff",
+          "on-tertiary-fixed-variant": "#005226",
+          "on-primary-fixed-variant": "#004f54",
+          "surface-container": "#1d2026",
+          "background": "#10131a",
+          "error": "#ffb4ab",
+          "surface-container-low": "#191c22",
+          "surface-variant": "#32353c",
+          "on-primary-fixed": "#002022",
+          "primary-container": "#00f0ff",
+          "secondary-fixed-dim": "#b0c6ff",
+          "inverse-surface": "#e1e2eb",
+          "tertiary-fixed": "#62ff96",
+          "primary-fixed-dim": "#00dbe9",
+          "surface": "#10131a",
+          "on-primary": "#00363a",
+          "inverse-primary": "#006970",
+          "on-surface-variant": "#b9cacb",
+          "tertiary": "#dbffde",
+          "primary-fixed": "#7df4ff",
+          "surface-container-highest": "#32353c",
+          "on-secondary": "#002d6e",
+          "on-surface": "#e1e2eb",
+          "secondary": "#b0c6ff",
+          "surface-tint": "#00dbe9",
+          "surface-container-lowest": "#0b0e14",
+          "on-primary-container": "#006970",
+          "inverse-on-surface": "#2e3037",
+          "tertiary-container": "#34f885",
+          "secondary-container": "#0068ed",
+          "surface-bright": "#363940",
+          "surface-dim": "#10131a",
+          "surface-container-high": "#272a31",
+          "on-background": "#e1e2eb",
+          "error-container": "#93000a",
+          "secondary-fixed": "#d9e2ff",
+          "on-secondary-container": "#f2f3ff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-md": "0.75rem",
+          "margin": "1.5rem",
+          "gutter-mobile": "0.5rem",
+          "gutter": "1rem",
+          "margin-mobile": "0.75rem",
+          "space-xl": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "label-lg": ["JetBrains Mono"],
+          "body-lg": ["Geist"],
+          "body-md": ["Geist"],
+          "label-sm": ["JetBrains Mono"],
+          "label-md": ["JetBrains Mono"],
+          "body-sm": ["Geist"],
+          "headline-lg": ["Space Grotesk"],
+          "headline-xl-mobile": ["Space Grotesk"],
+          "headline-xl": ["Space Grotesk"],
+          "headline-lg-mobile": ["Space Grotesk"],
+          "headline-md": ["Space Grotesk"]
+        },
+        "fontSize": {
+          "label-lg": ["13px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+          "body-lg": ["15px", {"lineHeight": "22px", "fontWeight": "400"}],
+          "body-md": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+          "label-sm": ["9px", {"lineHeight": "12px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+          "label-md": ["11px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500"}],
+          "body-sm": ["11px", {"lineHeight": "16px", "fontWeight": "400"}],
+          "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "headline-xl-mobile": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "headline-lg-mobile": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "headline-md": ["20px", {"lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "500"}]
+        }
+      }
+    }
+  }</script><style>
+  @layer base {
+    html, body { margin: 0; padding: 0; }
+    body { overscroll-behavior: none; }
+    main > :first-child { margin-top: 0 !important; }
+    main > :last-child { margin-bottom: 0 !important; }
+  }
+  ::-webkit-scrollbar { display: none; }
+
+  /* =========================================================
+     FRAMER-MOTION STYLE PHYSICS & SPRING ANIMATIONS (PURE CSS)
+     ========================================================= */
+  :root {
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Theme styling overrides for Light mode */
+  html:not(.dark) {
+    color-scheme: light;
+  }
+  html:not(.dark) body {
+    background-color: #f1f5f9;
+    color: #0f172a;
+  }
+  html:not(.dark) .bg-background {
+    background-color: #f1f5f9 !important;
+  }
+  html:not(.dark) .bg-surface-container-lowest {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+  html:not(.dark) .bg-surface-container-low {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+  html:not(.dark) .bg-surface-container {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+  }
+  html:not(.dark) .bg-surface-container-high {
+    background-color: #e2e8f0 !important;
+  }
+  html:not(.dark) .bg-surface-container-highest {
+    background-color: #cbd5e1 !important;
+  }
+  html:not(.dark) .text-on-surface {
+    color: #0f172a !important;
+  }
+  html:not(.dark) .text-on-surface-variant {
+    color: #475569 !important;
+  }
+  html:not(.dark) .text-primary {
+    color: #0284c7 !important;
+  }
+  html:not(.dark) .text-outline {
+    color: #64748b !important;
+  }
+  html:not(.dark) .text-outline-variant {
+    color: #94a3b8 !important;
+  }
+  html:not(.dark) .text-tertiary {
+    color: #059669 !important;
+  }
+  html:not(.dark) .text-secondary {
+    color: #4338ca !important;
+  }
+  html:not(.dark) .border-surface-container-highest {
+    border-color: #e2e8f0 !important;
+  }
+  html:not(.dark) .divide-surface-container-high {
+    border-color: #e2e8f0 !important;
+  }
+  html:not(.dark) header {
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06) !important;
+  }
+  html:not(.dark) .motion-card {
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  html:not(.dark) .motion-card:hover {
+    box-shadow: 0 14px 30px -10px rgba(2, 132, 199, 0.15), 0 0 0 1px rgba(2, 132, 199, 0.3) !important;
+    border-color: rgba(2, 132, 199, 0.4) !important;
+  }
+  html:not(.dark) .core-chip {
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff !important;
+  }
+  html:not(.dark) .cache-chip {
+    border: 1px solid #e2e8f0;
+  }
+  html:not(.dark) .theme-pill-track {
+    background-color: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+  }
+  html:not(.dark) .theme-pill-thumb {
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12) !important;
+  }
+
+  /* Cascaded Staggered Entrance */
+  @keyframes motionEntrance {
+    0% {
+      opacity: 0;
+      transform: translateY(24px) scale(0.975);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .motion-entry {
+    opacity: 0;
+    animation: motionEntrance 0.7s var(--ease-spring) forwards;
+    animation-delay: calc(var(--stagger, 0) * 55ms);
+    will-change: transform, opacity;
+  }
+
+  /* Spring Card Hover Lift */
+  .motion-card {
+    transition: transform 0.45s var(--ease-spring),
+                box-shadow 0.45s var(--ease-spring),
+                border-color 0.35s ease;
+    border: 1px solid transparent;
+    will-change: transform, box-shadow;
+    position: relative;
+    overflow: hidden;
+  }
+  .motion-card:hover {
+    transform: translateY(-3px) scale(1.006);
+    box-shadow: 0 16px 36px -12px rgba(0, 240, 255, 0.16), 0 0 0 1px rgba(0, 240, 255, 0.25);
+    border-color: rgba(0, 240, 255, 0.35);
+  }
+
+  /* Interactive Button Physics */
+  .motion-btn {
+    transition: transform 0.2s var(--ease-bounce),
+                box-shadow 0.25s var(--ease-spring),
+                background-color 0.2s ease,
+                color 0.2s ease;
+    will-change: transform;
+  }
+  .motion-btn:hover {
+    transform: translateY(-1.5px) scale(1.02);
+  }
+  .motion-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Interactive Navigation Item Physics */
+  .motion-nav-item {
+    transition: transform 0.25s var(--ease-bounce), background-color 0.2s ease, color 0.2s ease;
+  }
+  .motion-nav-item:hover {
+    transform: translateY(-1px);
+  }
+  .motion-nav-item:active {
+    transform: scale(0.96);
+  }
+
+  /* Shimmer / Pulse Effects */
+  @keyframes gaugeShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .gauge-shimmer {
+    background-size: 200% 100% !important;
+    background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0) 100%);
+    animation: gaugeShimmer 3s infinite linear;
+    transition: width 0.7s var(--ease-spring);
+  }
+
+  /* Radar / Probe Scanline */
+  @keyframes radarSweep {
+    0% { transform: translateY(-100%); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(1000%); opacity: 0; }
+  }
+  .scanline-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.9), transparent);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.9);
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0;
+  }
+  .scanline-active {
+    animation: radarSweep 1.1s var(--ease-spring);
+  }
+
+  /* Core & Cache micro-chips */
+  .core-chip {
+    transition: transform 0.25s var(--ease-bounce), border-color 0.25s ease, box-shadow 0.25s ease;
+    border: 1px solid transparent;
+  }
+  .core-chip:hover {
+    transform: translateY(-3px) scale(1.08);
+    border-color: rgba(0, 240, 255, 0.8);
+    box-shadow: 0 6px 16px -4px rgba(0, 240, 255, 0.4);
+    z-index: 20;
+  }
+
+  .cache-chip {
+    transition: transform 0.25s var(--ease-bounce), box-shadow 0.25s ease, border-color 0.25s ease;
+    border: 1px solid transparent;
+  }
+  .cache-chip:hover {
+    transform: translateY(-2px) scale(1.015);
+    border-color: rgba(0, 240, 255, 0.35);
+    box-shadow: 0 4px 12px -2px rgba(0, 240, 255, 0.2);
+  }
+
+  /* Breathing Glow Status Badges */
+  @keyframes statusGlow {
+    0%, 100% { box-shadow: 0 0 4px rgba(52, 248, 133, 0.4); }
+    50% { box-shadow: 0 0 12px rgba(52, 248, 133, 0.9); }
+  }
+  .badge-glow-green {
+    animation: statusGlow 2.4s infinite ease-in-out;
+  }
+
+  /* 3-Way Spring Theme Toggle Component */
+  .theme-pill-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    background-color: #1d2026;
+    border: 1px solid #32353c;
+    border-radius: 9999px;
+  }
+  .theme-pill-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    width: 28px;
+    border-radius: 9999px;
+    background-color: #00dbe9;
+    box-shadow: 0 0 10px rgba(0, 219, 233, 0.5);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+    z-index: 1;
+  }
+  .theme-pill-btn {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 24px;
+    border-radius: 9999px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.25s ease, transform 0.2s var(--ease-bounce);
+  }
+  .theme-pill-btn:hover {
+    transform: scale(1.1);
+  }
+  .theme-pill-btn.active {
+    font-weight: 700;
+  }
+
+  /* Transitions for WebVibe Logo Dynamic Theme Swapping */
+  .webvibe-logo-img {
+    transition: opacity 0.35s ease, transform 0.35s var(--ease-spring);
+  }
+
+  /* Accessibility: Prefers Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .motion-entry {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .motion-card:hover, .core-chip:hover, .cache-chip:hover, .motion-btn:hover {
+      transform: none !important;
+    }
+  }
+</style></head><body class="bg-background font-body-md text-on-surface antialiased select-none relative transition-colors duration-300"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)] motion-entry" style="--stagger: 0;"><div class="h-28 w-full px-margin flex flex-col justify-between pt-space-sm pb-0"><div class="flex items-center justify-between gap-gutter w-full"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"><div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center text-on-primary-container shadow-[0_0_12px_rgba(0,240,255,0.4)] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"><span class="material-symbols-outlined text-[19px]">verified_user</span></div><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-headline-md text-headline-md tracking-tight text-primary font-bold uppercase transition-colors group-hover:text-primary-fixed">SpecCheck</span><span class="font-label-sm text-[10px] px-1.5 py-0.2 bg-primary/10 text-primary border border-primary/20 rounded font-semibold tracking-normal lowercase">specs.webvi.be</span></div><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Hardware Diagnostics &amp; Profiler</span></div></div><div class="hidden xl:flex items-center gap-space-sm px-space-md py-space-xs bg-surface-container-low rounded border border-transparent hover:border-outline-variant/40 transition-colors"><div class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse badge-glow-green"></div><span class="font-label-md text-label-md text-tertiary font-semibold uppercase">Kernel 6.11</span><span class="text-outline-variant font-label-sm text-label-sm">//</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Status: Online</span></div><div class="hidden lg:flex items-center gap-space-sm px-space-md py-space-xs bg-surface-container-low rounded border border-transparent hover:border-outline-variant/40 transition-colors"><span class="material-symbols-outlined text-[14px] text-secondary">desktop_windows</span><span class="font-label-md text-label-md text-on-surface font-medium">RIG-TITAN-X</span><span class="text-outline-variant font-label-sm text-label-sm">|</span><span class="font-label-sm text-label-sm text-on-surface-variant">Win 11 Pro x64</span></div></div><div class="flex items-center gap-space-md"><div class="relative hidden md:flex items-center"><span class="material-symbols-outlined absolute left-space-md text-[16px] text-outline">search</span><input class="bg-surface-container-lowest text-on-surface font-label-md text-label-md pl-8 pr-space-md py-space-xs rounded w-44 lg:w-56 focus:outline-none focus:ring-1 focus:ring-primary-container placeholder:text-outline transition-all duration-200 focus:w-64" placeholder="Filter PID, registers, bus..." type="text"/></div>
+<!-- 3-WAY HIGH-POLISH SPRING THEME TOGGLE (LIGHT / DARK / AUTO) -->
+<div aria-label="Theme mode switcher" class="theme-pill-track motion-btn" role="radiogroup"><div class="theme-pill-thumb" id="theme-thumb" style="transform: translateX(28px);"></div><button aria-checked="false" aria-label="Light mode" class="theme-pill-btn text-outline" id="theme-btn-light" onclick="setTheme('light')" role="radio" title="Light Theme"><span class="material-symbols-outlined text-[14px]">light_mode</span></button><button aria-checked="true" aria-label="Dark mode" class="theme-pill-btn text-on-primary-container active" id="theme-btn-dark" onclick="setTheme('dark')" role="radio" title="Dark Theme"><span class="material-symbols-outlined text-[14px]">dark_mode</span></button><button aria-checked="false" aria-label="System / Auto mode" class="theme-pill-btn text-outline" id="theme-btn-auto" onclick="setTheme('auto')" role="radio" title="Sync with System Theme"><span class="material-symbols-outlined text-[14px]">brightness_auto</span></button></div>
+<!-- EXPORT SPECS DROPDOWN & PRINT ACTION -->
+<div class="relative group"><button aria-label="Export or print specifications" class="motion-btn flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-high hover:bg-surface-bright text-on-surface rounded font-label-md text-label-md uppercase"><span class="material-symbols-outlined text-[16px] text-primary">download</span><span class="hidden sm:inline">Export Spec</span><span class="material-symbols-outlined text-[14px] transition-transform duration-200 group-hover:rotate-180">expand_more</span></button><div class="absolute right-0 mt-space-xs w-52 bg-surface-container-high rounded shadow-[0_12px_36px_rgba(0,0,0,0.85)] py-space-xs hidden group-hover:flex flex-col z-50 border border-outline-variant/30 animate-in fade-in zoom-in-95 duration-150"><button class="flex items-center gap-space-sm px-space-md py-space-xs hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors text-left w-full" onclick="window.print()"><span class="material-symbols-outlined text-[15px] text-secondary">print</span>Print Report</button><button class="flex items-center gap-space-sm px-space-md py-space-xs hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors text-left w-full" onclick="triggerExport('PDF Specification Document')"><span class="material-symbols-outlined text-[15px] text-error">picture_as_pdf</span>Save as PDF</button><button class="flex items-center gap-space-sm px-space-md py-space-xs hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors text-left w-full" onclick="triggerExport('PNG Diagnostic Specshot')"><span class="material-symbols-outlined text-[15px] text-tertiary">image</span>Export Spec Image (PNG)</button><button class="flex items-center gap-space-sm px-space-md py-space-xs hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors text-left w-full" onclick="triggerExport('Raw DMI JSON Data')"><span class="material-symbols-outlined text-[15px] text-primary">data_object</span>Export JSON Format</button></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer motion-btn hover:shadow-[0_0_12px_rgba(219,252,255,0.6)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><nav class="flex items-center gap-space-xs overflow-x-auto pt-space-xs pb-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded"><a aria-current="page" class="motion-nav-item px-space-md py-space-xs whitespace-nowrap bg-primary-container text-on-primary-container font-bold rounded shadow-[0_0_10px_rgba(0,240,255,0.4)]" data-path="system-overview" href="#">System Overview</a><a class="motion-nav-item px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded whitespace-nowrap" data-path="processor-silicon" href="#">Processor &amp; Silicon</a><a class="motion-nav-item px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded whitespace-nowrap" data-path="memory-architecture" href="#">Memory Architecture</a><a class="motion-nav-item px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded whitespace-nowrap" data-path="nvme-storage" href="#">NVMe &amp; Storage</a><a class="motion-nav-item px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded whitespace-nowrap" data-path="network-connectivity" href="#">Network &amp; Connectivity</a><a class="motion-nav-item px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded whitespace-nowrap" data-path="graphics-compute" href="#">Graphics &amp; Compute</a><a class="motion-nav-item px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded whitespace-nowrap" data-path="live-sensors" href="#">Live Sensors</a></nav></div></header><main class="w-full pt-28 px-margin min-h-screen bg-background relative overflow-hidden"><div class="scanline-overlay" id="scanline"></div><div class="flex flex-col w-full">
+<!-- TOP TELEMETRY STATUS & STREAMLINED ACTIONS -->
+<div class="w-full bg-surface-container-lowest rounded p-space-md shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md mb-space-lg motion-entry motion-card" style="--stagger: 1;">
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-md min-w-0">
+<div class="flex items-center gap-space-xs bg-surface-container-high px-space-md py-space-xs rounded shadow-sm border border-tertiary-container/30 badge-glow-green">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container animate-ping"></span>
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-wider font-bold">Probe Active</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-primary font-semibold">Kernel Agent v4.18-AMD64</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface">Direct-IO DMI Profiler via <a class="underline text-primary hover:text-primary-fixed transition-colors" href="https://specs.webvi.be" target="_blank">specs.webvi.be</a></span>
+<span class="text-outline-variant">•</span>
+<span class="bg-surface-container-low px-space-xs py-0.5 rounded text-tertiary font-medium transition-colors" id="scan-timestamp">Last scan: Just now</span>
+</div>
+</div>
+<!-- STREAMLINED ACTION TOOLBAR -->
+<div class="flex items-center gap-space-xs shrink-0">
+<button class="motion-btn flex items-center gap-space-xs bg-primary-container text-on-primary-container px-space-md py-space-xs rounded font-label-md text-label-md uppercase tracking-wider font-bold shadow-[0_0_12px_rgba(0,240,255,0.35)] hover:shadow-[0_0_20px_rgba(0,240,255,0.6)]" id="rescan-btn" onclick="triggerRescan()">
+<span class="material-symbols-outlined text-[16px] animate-spin" id="rescan-spinner" style="display:none">sync</span>
+<span class="material-symbols-outlined text-[16px]" id="rescan-radar">radar</span>
+<span>Rescan Hardware</span>
+</button>
+<button class="motion-btn flex items-center gap-space-xs bg-surface-container-high hover:bg-surface-bright text-on-surface px-space-md py-space-xs rounded font-label-md text-label-md uppercase tracking-wider" onclick="window.print()">
+<span class="material-symbols-outlined text-[16px] text-secondary">print</span>
+<span>Print</span>
+</button>
+</div>
+</div>
+<!-- NOTIFICATION TOAST -->
+<div class="hidden fixed bottom-6 right-6 z-50 bg-surface-container-highest text-primary px-space-lg py-space-md rounded shadow-[0_8px_32px_rgba(0,0,0,0.85)] border border-primary/30 flex items-center gap-space-md motion-entry" id="toast-banner">
+<span class="material-symbols-outlined text-tertiary text-[20px]" id="toast-icon">check_circle</span>
+<span class="font-label-md text-label-md font-semibold" id="toast-message">Telemetry payload compiled successfully</span>
+</div>
+<!-- SYSTEM IDENTITY SUMMARY BANNER -->
+<div class="relative w-full bg-surface-container-low rounded p-space-lg mb-space-lg shadow-md overflow-hidden motion-entry motion-card" style="--stagger: 2;">
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md relative z-10">
+<div class="flex items-start gap-space-md p-space-md bg-surface-container rounded shadow-sm border border-transparent hover:border-primary/20 transition-all duration-300 hover:translate-y-[-2px]">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center text-primary shrink-0 transition-transform duration-300 hover:scale-110">
+<span class="material-symbols-outlined text-[22px]">dns</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Device Hostname</span>
+<span class="font-headline-md text-headline-md text-primary font-bold truncate">QUANTUM-WORKSTATION-X9</span>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-space-xs mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container inline-block animate-ping"></span> Domain Workstation (Pro-Grade)
+          </span>
+</div>
+</div>
+<div class="flex items-start gap-space-md p-space-md bg-surface-container rounded shadow-sm border border-transparent hover:border-secondary/20 transition-all duration-300 hover:translate-y-[-2px]">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center text-secondary shrink-0 transition-transform duration-300 hover:scale-110">
+<span class="material-symbols-outlined text-[22px]">computer</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">OS Environment</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Windows 11 Enterprise</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Build 26100.2033 (24H2) x64</span>
+</div>
+</div>
+<div class="flex items-start gap-space-md p-space-md bg-surface-container rounded shadow-sm border border-transparent hover:border-tertiary/20 transition-all duration-300 hover:translate-y-[-2px]">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center text-tertiary shrink-0 transition-transform duration-300 hover:scale-110">
+<span class="material-symbols-outlined text-[22px]">developer_board</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">System Motherboard</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">ASUS ROG Crosshair X670E Hero</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">PCIe 5.0 • AMD Socket AM5 (LGA 1718)</span>
+</div>
+</div>
+<div class="flex items-start gap-space-md p-space-md bg-surface-container rounded shadow-sm border border-transparent hover:border-primary-fixed/20 transition-all duration-300 hover:translate-y-[-2px]">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center text-primary-fixed shrink-0 transition-transform duration-300 hover:scale-110">
+<span class="material-symbols-outlined text-[22px]">terminal</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Firmware / BIOS</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">AMI UEFI v2.14</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Release: 08/24/2024 • AGESA 1.2.0.0a</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 12-COLUMN MAIN TELEMETRY GRID -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter mb-space-lg">
+<!-- PROCESSOR (CPU) PANEL [7 COLS] -->
+<div class="xl:col-span-7 bg-surface-container-low rounded p-space-md shadow-md flex flex-col justify-between motion-entry motion-card" style="--stagger: 3;">
+<div>
+<!-- Section Header -->
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-lowest/60 px-space-sm py-space-xs rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] transition-transform duration-300 group-hover:rotate-45">memory</span>
+<span class="font-label-lg text-label-lg text-primary uppercase font-bold tracking-wider">Central Processor (CPU)</span>
+<span class="bg-surface-container-high text-tertiary font-label-sm text-label-sm px-space-xs py-0.5 rounded font-semibold badge-glow-green">AMD Ryzen™ 9</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span>SOCKET AM5</span>
+<span class="text-outline-variant">|</span>
+<span class="text-tertiary font-bold">NOMINAL</span>
+</div>
+</div>
+<!-- Processor Main Title & Silicon Specs -->
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md mb-space-md p-space-sm bg-surface-container rounded border border-transparent hover:border-primary/20 transition-all duration-300">
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">AMD Ryzen 9 7950X</span>
+<span class="font-label-md text-label-md text-outline font-medium">16 Physical Cores • 32 SMT Threads • Zen 4 (TSMC 5nm FinFET)</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-outline uppercase">Active Frequency</span>
+<span class="font-headline-md text-headline-md text-primary font-bold transition-all duration-300" id="cpu-freq">4.82 GHz</span>
+</div>
+<div class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(0,240,255,0.2)]">
+<span class="material-symbols-outlined text-primary text-[24px] animate-pulse">speed</span>
+</div>
+</div>
+</div>
+<!-- CPU Metric Cards -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm mb-space-md">
+<div class="p-space-sm bg-surface-container-lowest rounded cache-chip cursor-pointer">
+<span class="font-label-sm text-label-sm text-outline uppercase block">Base Clock</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">4.50 GHz</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block mt-0.5">Reference Bus: 100MHz</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded cache-chip cursor-pointer">
+<span class="font-label-sm text-label-sm text-outline uppercase block">Max Boost</span>
+<span class="font-label-lg text-label-lg text-primary-fixed font-semibold">5.70 GHz</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block mt-0.5">Single-Core Peak</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded cache-chip cursor-pointer">
+<span class="font-label-sm text-label-sm text-outline uppercase block">Core Temp</span>
+<span class="font-label-lg text-label-lg text-tertiary-container font-semibold transition-all duration-300" id="cpu-temp">48.2 °C</span>
+<span class="font-label-sm text-label-sm text-tertiary block mt-0.5">TJMax: 95.0 °C (Cool)</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded cache-chip cursor-pointer">
+<span class="font-label-sm text-label-sm text-outline uppercase block">Core Voltage (VID)</span>
+<span class="font-label-lg text-label-lg text-secondary font-semibold transition-all duration-300" id="cpu-volt">1.185 V</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block mt-0.5">TDP Spec: 170W</span>
+</div>
+</div>
+<!-- Cache Hierarchy Breakdown & Core Gauge -->
+<div class="p-space-sm bg-surface-container rounded mb-space-md">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">Silicon Cache Matrix</span>
+<span class="font-label-sm text-label-sm text-outline">Total On-Die Cache: 81 MB</span>
+</div>
+<div class="grid grid-cols-3 gap-space-sm font-label-md text-label-md">
+<div class="p-space-xs bg-surface-container-low rounded flex items-center justify-between cache-chip cursor-pointer">
+<span class="text-on-surface-variant font-medium">L1 Inst/Data</span>
+<span class="text-primary font-bold">1,024 KB</span>
+</div>
+<div class="p-space-xs bg-surface-container-low rounded flex items-center justify-between cache-chip cursor-pointer">
+<span class="text-on-surface-variant font-medium">L2 Dedicated</span>
+<span class="text-primary font-bold">16,384 KB</span>
+</div>
+<div class="p-space-xs bg-surface-container-low rounded flex items-center justify-between cache-chip cursor-pointer">
+<span class="text-on-surface-variant font-medium">L3 Shared</span>
+<span class="text-tertiary font-bold">65,536 KB</span>
+</div>
+</div>
+</div>
+<!-- Realtime 16-Core Matrix Visualizer -->
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Physical Core Topology Array (C01 - C16)</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold transition-all" id="cpu-avg-load">Average Load: 26.4%</span>
+</div>
+<div class="grid grid-cols-8 gap-1" id="core-grid">
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 01: 4.80 GHz @ 42%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C01</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-primary-container h-[42%] w-full gauge-shimmer transition-all duration-500" id="core-bar-0"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary text-[10px]" id="core-val-0">4.8G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 02: 5.10 GHz @ 78%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C02</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-primary-container h-[78%] w-full gauge-shimmer transition-all duration-500" id="core-bar-1"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary text-[10px]" id="core-val-1">5.1G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 03: 4.50 GHz @ 22%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C03</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-primary-container h-[22%] w-full gauge-shimmer transition-all duration-500" id="core-bar-2"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary text-[10px]" id="core-val-2">4.5G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 04: 4.50 GHz @ 18%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C04</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-primary-container h-[18%] w-full gauge-shimmer transition-all duration-500" id="core-bar-3"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary text-[10px]" id="core-val-3">4.5G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 05: 4.90 GHz @ 64%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C05</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-primary-container h-[64%] w-full gauge-shimmer transition-all duration-500" id="core-bar-4"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary text-[10px]" id="core-val-4">4.9G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 06: 4.50 GHz @ 15%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C06</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-primary-container h-[15%] w-full gauge-shimmer transition-all duration-500" id="core-bar-5"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary text-[10px]" id="core-val-5">4.5G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 07: 4.60 GHz @ 31%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C07</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-primary-container h-[31%] w-full gauge-shimmer transition-all duration-500" id="core-bar-6"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary text-[10px]" id="core-val-6">4.6G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 08: 5.40 GHz @ 88%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C08</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-primary-container h-[88%] w-full gauge-shimmer transition-all duration-500" id="core-bar-7"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary text-[10px]" id="core-val-7">5.4G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 09: 4.50 GHz @ 20%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C09</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-tertiary-container h-[20%] w-full gauge-shimmer transition-all duration-500" id="core-bar-8"></div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary text-[10px]" id="core-val-8">4.5G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 10: 4.50 GHz @ 12%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C10</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-tertiary-container h-[12%] w-full gauge-shimmer transition-all duration-500" id="core-bar-9"></div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary text-[10px]" id="core-val-9">4.5G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 11: 4.70 GHz @ 45%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C11</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-tertiary-container h-[45%] w-full gauge-shimmer transition-all duration-500" id="core-bar-10"></div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary text-[10px]" id="core-val-10">4.7G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 12: 4.50 GHz @ 10%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C12</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-tertiary-container h-[10%] w-full gauge-shimmer transition-all duration-500" id="core-bar-11"></div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary text-[10px]" id="core-val-11">4.5G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 13: 4.80 GHz @ 50%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C13</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-tertiary-container h-[50%] w-full gauge-shimmer transition-all duration-500" id="core-bar-12"></div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary text-[10px]" id="core-val-12">4.8G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 14: 4.50 GHz @ 14%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C14</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-tertiary-container h-[14%] w-full gauge-shimmer transition-all duration-500" id="core-bar-13"></div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary text-[10px]" id="core-val-13">4.5G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 15: 4.60 GHz @ 26%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C15</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-tertiary-container h-[26%] w-full gauge-shimmer transition-all duration-500" id="core-bar-14"></div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary text-[10px]" id="core-val-14">4.6G</span>
+</div>
+<div class="bg-surface-container-lowest p-1 rounded text-center core-chip cursor-pointer" title="Core 16: 4.70 GHz @ 35%">
+<span class="font-label-sm text-label-sm text-outline block text-[9px]">C16</span>
+<div class="h-8 bg-surface-container-highest rounded overflow-hidden flex flex-col-reverse my-0.5">
+<div class="bg-tertiary-container h-[35%] w-full gauge-shimmer transition-all duration-500" id="core-bar-15"></div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary text-[10px]" id="core-val-15">4.7G</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-sm mt-space-sm flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>Instruction Sets: x86-64, AMD-V, AVX-512, FMA3, SHA, AES</span>
+<span class="text-tertiary" id="cpu-power">Package Power: 94.6W / 170W</span>
+</div>
+</div>
+<!-- MEMORY ARCHITECTURE (RAM) PANEL [5 COLS] -->
+<div class="xl:col-span-5 bg-surface-container-low rounded p-space-md shadow-md flex flex-col justify-between motion-entry motion-card" style="--stagger: 4;">
+<div>
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-lowest/60 px-space-sm py-space-xs rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">straighten</span>
+<span class="font-label-lg text-label-lg text-secondary uppercase font-bold tracking-wider">Memory Architecture</span>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-space-xs py-0.5 rounded font-semibold">64 GB DDR5</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold badge-glow-green px-space-xs py-0.5 rounded">EXPO ACTIVE</span>
+</div>
+<div class="p-space-sm bg-surface-container rounded mb-space-md border border-transparent hover:border-secondary/20 transition-all duration-300">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">G.Skill Trident Z5 RGB</span>
+<span class="font-label-sm text-label-sm text-outline block">Part: F5-6000J3038F16GX2-TZ5NR</span>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold">6000 MHz</span>
+</div>
+<div class="mt-space-sm flex items-center gap-space-md font-label-sm text-label-sm text-on-surface-variant">
+<span>Timings: <strong class="text-primary font-mono">CL30-38-38-96</strong></span>
+<span>VDD: <strong class="text-primary font-mono">1.350V</strong></span>
+<span>Mode: <strong class="text-tertiary font-mono">Dual-Channel (128-bit)</strong></span>
+</div>
+</div>
+<!-- Capacity Gauge -->
+<div class="p-space-sm bg-surface-container-lowest rounded mb-space-md">
+<div class="flex items-center justify-between mb-space-xs font-label-sm text-label-sm">
+<span class="text-outline uppercase">Physical RAM Utilization</span>
+<span class="text-on-surface" id="ram-usage-text"><strong class="text-secondary font-mono">18.4 GB</strong> of 64.0 GB Used (28.7%)</span>
+</div>
+<div class="w-full bg-surface-container-highest h-3 rounded overflow-hidden flex">
+<div class="bg-secondary-container h-full w-[28.7%] gauge-shimmer" id="ram-bar"></div>
+<div class="bg-surface-tint/30 h-full w-[14.2%]"></div>
+</div>
+<div class="flex items-center justify-between mt-space-xs font-label-sm text-label-sm text-outline">
+<span>Cached Standby: 9.1 GB</span>
+<span class="text-tertiary">Available: 45.6 GB</span>
+</div>
+</div>
+<!-- 4 DIMM Slots Layout Detail -->
+<div class="space-y-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1">Populated Channel Topology (4/4 Slots)</span>
+<div class="p-space-xs bg-surface-container rounded flex items-center justify-between text-on-surface font-label-sm text-label-sm cache-chip cursor-pointer">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container badge-glow-green"></span>
+<span class="font-bold text-primary font-mono">DIMM_A1</span>
+<span class="text-outline">16 GB DDR5-6000 G.Skill (SK Hynix A-Die)</span>
+</div>
+<span class="text-tertiary font-semibold">39.1°C • PASS</span>
+</div>
+<div class="p-space-xs bg-surface-container rounded flex items-center justify-between text-on-surface font-label-sm text-label-sm cache-chip cursor-pointer">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container badge-glow-green"></span>
+<span class="font-bold text-primary font-mono">DIMM_A2</span>
+<span class="text-outline">16 GB DDR5-6000 G.Skill (SK Hynix A-Die)</span>
+</div>
+<span class="text-tertiary font-semibold">41.0°C • PASS</span>
+</div>
+<div class="p-space-xs bg-surface-container rounded flex items-center justify-between text-on-surface font-label-sm text-label-sm cache-chip cursor-pointer">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container badge-glow-green"></span>
+<span class="font-bold text-primary font-mono">DIMM_B1</span>
+<span class="text-outline">16 GB DDR5-6000 G.Skill (SK Hynix A-Die)</span>
+</div>
+<span class="text-tertiary font-semibold">38.7°C • PASS</span>
+</div>
+<div class="p-space-xs bg-surface-container rounded flex items-center justify-between text-on-surface font-label-sm text-label-sm cache-chip cursor-pointer">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container badge-glow-green"></span>
+<span class="font-bold text-primary font-mono">DIMM_B2</span>
+<span class="text-outline">16 GB DDR5-6000 G.Skill (SK Hynix A-Die)</span>
+</div>
+<span class="text-tertiary font-semibold">40.5°C • PASS</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm mt-space-sm flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>Page Pool: 680 MB • Non-paged: 512 MB</span>
+<span class="text-on-surface">tRFC: 480 cycles • Command Rate: 1T</span>
+</div>
+</div>
+<!-- GRAPHICS & COMPUTE (GPU) FULL WIDTH CARD [12 COLS] -->
+<div class="xl:col-span-12 bg-surface-container-low rounded p-space-md shadow-md motion-entry motion-card" style="--stagger: 5;">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-lowest/60 px-space-sm py-space-xs rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">videocam</span>
+<span class="font-label-lg text-label-lg text-primary uppercase font-bold tracking-wider">Discrete GPU &amp; Compute Accelerator</span>
+<span class="bg-surface-container-high text-primary-container font-label-sm text-label-sm px-space-xs py-0.5 rounded font-semibold">Ada Lovelace AD102</span>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm">
+<span class="text-outline">PCIe 4.0 @ x16 Gen4</span>
+<span class="text-outline-variant">|</span>
+<span class="text-tertiary font-semibold">DRIVER 560.94 WHQL</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-center">
+<!-- GPU Model & Silicon Identifiers -->
+<div class="lg:col-span-4 p-space-sm bg-surface-container rounded flex flex-col justify-between h-full border border-transparent hover:border-primary/20 transition-all duration-300">
+<div>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm mb-1">
+<span>Vendor: NVIDIA Corporation</span>
+<span>•</span>
+<span>ASUS TUF Gaming OC</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight block">GeForce RTX 4090</span>
+<span class="font-label-md text-label-md text-primary font-semibold block mt-0.5">24,576 MB GDDR6X Micron • 384-bit Bus</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm">
+              Massive tensor throughput compute cluster configured for AI neural inference, CUDA 12.6, and hardware Ray Tracing.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>DirectX 12 Ultimate • Vulkan 1.3</span>
+<span class="text-tertiary font-bold">1,008 GB/s Bandwidth</span>
+</div>
+</div>
+<!-- GPU Core & Shader Matrix -->
+<div class="lg:col-span-4 grid grid-cols-2 gap-space-xs h-full">
+<div class="p-space-sm bg-surface-container-lowest rounded flex flex-col justify-between cache-chip cursor-pointer">
+<span class="font-label-sm text-label-sm text-outline uppercase">CUDA Cores</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">16,384</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">128 SM Engines</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded flex flex-col justify-between cache-chip cursor-pointer">
+<span class="font-label-sm text-label-sm text-outline uppercase">Tensor Cores</span>
+<span class="font-headline-md text-headline-md text-tertiary font-bold">512 Cores</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4th Gen w/ FP8</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded flex flex-col justify-between cache-chip cursor-pointer">
+<span class="font-label-sm text-label-sm text-outline uppercase">RT Cores</span>
+<span class="font-headline-md text-headline-md text-secondary font-bold">128 Cores</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3rd Gen Ray Tracing</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded flex flex-col justify-between cache-chip cursor-pointer">
+<span class="font-label-sm text-label-sm text-outline uppercase">Memory Clock</span>
+<span class="font-headline-md text-headline-md text-primary-fixed font-bold">21 Gbps</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1,313 MHz Actual</span>
+</div>
+</div>
+<!-- GPU Realtime Telemetry Cluster -->
+<div class="lg:col-span-4 p-space-sm bg-surface-container rounded flex flex-col justify-between h-full border border-transparent hover:border-primary/20 transition-all duration-300">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface uppercase font-bold tracking-wider">Engine Sensors</span>
+<span class="bg-surface-container-highest px-space-xs py-0.5 rounded font-label-sm text-label-sm text-tertiary font-mono">0 RPM (Zero-dB Fan)</span>
+</div>
+<div class="space-y-space-sm">
+<div>
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-outline">Engine Clock: <strong class="text-primary" id="gpu-clock-val">2,520 MHz</strong> / 2,595 MHz Boost</span>
+<span class="text-primary font-mono" id="gpu-clock-pct">97.1%</span>
+</div>
+<div class="h-2 bg-surface-container-lowest rounded overflow-hidden">
+<div class="bg-primary-container h-full w-[97%] gauge-shimmer transition-all duration-500" id="gpu-clock-bar"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-outline">Thermal: Core <strong class="text-tertiary" id="gpu-temp-val">41.5°C</strong> • Hotspot 48.0°C</span>
+<span class="text-tertiary font-mono">Nominal</span>
+</div>
+<div class="h-2 bg-surface-container-lowest rounded overflow-hidden">
+<div class="bg-tertiary-container h-full w-[43%] gauge-shimmer transition-all duration-500"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-outline">Power Draw: <strong class="text-primary" id="gpu-power-val">88W</strong> / 450W TGP</span>
+<span class="text-on-surface-variant font-mono" id="gpu-power-pct">19.5%</span>
+</div>
+<div class="h-2 bg-surface-container-lowest rounded overflow-hidden">
+<div class="bg-secondary-container h-full w-[19.5%] gauge-shimmer transition-all duration-500" id="gpu-power-bar"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pt-space-xs mt-space-xs">
+<span>VRAM Allocated: 4.8 GB / 24.0 GB</span>
+<span class="text-tertiary">V-BIOS: 95.02.18.80.3F</span>
+</div>
+</div>
+</div>
+</div>
+<!-- STORAGE (NVME & SSDs) PANEL [6 COLS] -->
+<div class="xl:col-span-6 bg-surface-container-low rounded p-space-md shadow-md flex flex-col justify-between motion-entry motion-card" style="--stagger: 6;">
+<div>
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-lowest/60 px-space-sm py-space-xs rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary-container text-[20px]">hard_drive</span>
+<span class="font-label-lg text-label-lg text-primary uppercase font-bold tracking-wider">Non-Volatile Storage (NVMe / SATA)</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold badge-glow-green px-space-xs py-0.5 rounded">3 DRIVES ONLINE (22 TB)</span>
+</div>
+<!-- DRIVE 1: Crucial T700 Gen5 NVMe -->
+<div class="p-space-sm bg-surface-container rounded mb-space-sm cache-chip cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-bold">Crucial T700 PCIe Gen5 M.2 SSD</span>
+<span class="bg-primary/10 text-primary px-space-xs py-0.2 rounded font-label-sm text-label-sm font-semibold">OS DRIVE (C:)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">PCIe 5.0 x4 • NVMe 2.0 • 4,096 GB (4.0 TB)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-tertiary font-bold block">100% HEALTH</span>
+<span class="font-label-sm text-label-sm text-outline">SMART: 44.0°C</span>
+</div>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1 text-on-surface-variant">
+<span>Read: <strong class="text-primary font-mono">12,400 MB/s</strong> • Write: <strong class="text-primary font-mono">11,800 MB/s</strong></span>
+<span>1,240 GB Used / 2,856 GB Free</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded overflow-hidden">
+<div class="bg-primary-container h-full w-[30.2%] gauge-shimmer"></div>
+</div>
+</div>
+</div>
+<!-- DRIVE 2: Samsung 990 PRO NVMe -->
+<div class="p-space-sm bg-surface-container rounded mb-space-sm cache-chip cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-bold">Samsung Electronics 990 PRO M.2</span>
+<span class="bg-secondary-container/20 text-secondary px-space-xs py-0.2 rounded font-label-sm text-label-sm font-semibold">DEV VOLUME (D:)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">PCIe 4.0 x4 • NVMe 2.0 • 2,048 GB (2.0 TB)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-tertiary font-bold block">99% HEALTH</span>
+<span class="font-label-sm text-label-sm text-outline">SMART: 39.0°C</span>
+</div>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1 text-on-surface-variant">
+<span>Read: <strong class="text-secondary font-mono">7,450 MB/s</strong> • Write: <strong class="text-secondary font-mono">6,900 MB/s</strong></span>
+<span>880 GB Used / 1,168 GB Free</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded overflow-hidden">
+<div class="bg-secondary-container h-full w-[43%] gauge-shimmer"></div>
+</div>
+</div>
+</div>
+<!-- DRIVE 3: Western Digital Red Pro HDD -->
+<div class="p-space-sm bg-surface-container rounded cache-chip cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-outline shrink-0">
+<span class="material-symbols-outlined text-[18px]">storage</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-bold">WD Red Pro NAS Hard Disk</span>
+<span class="bg-surface-container-high text-on-surface-variant px-space-xs py-0.2 rounded font-label-sm text-label-sm font-semibold">ARCHIVE (E:)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">SATA 6 Gb/s • 7,200 RPM • 16,000 GB (16 TB)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-tertiary font-bold block">GOOD</span>
+<span class="font-label-sm text-label-sm text-outline">SMART: 34.0°C</span>
+</div>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1 text-on-surface-variant">
+<span>Buffer: 512 MB • CMR Technology</span>
+<span>7,420 GB Used / 8,580 GB Free</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded overflow-hidden">
+<div class="bg-tertiary-container h-full w-[46.4%] gauge-shimmer"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-sm mt-space-sm flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>TRIM Status: Enabled on all NVMe endpoints</span>
+<span class="text-on-surface">DirectStorage API: Supported &amp; Ready</span>
+</div>
+</div>
+<!-- NETWORK & CONNECTIVITY PANEL [6 COLS] -->
+<div class="xl:col-span-6 bg-surface-container-low rounded p-space-md shadow-md flex flex-col justify-between motion-entry motion-card" style="--stagger: 7;">
+<div>
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-lowest/60 px-space-sm py-space-xs rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">wifi</span>
+<span class="font-label-lg text-label-lg text-tertiary uppercase font-bold tracking-wider">Network Adapters &amp; I/O Matrix</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold badge-glow-green px-space-xs py-0.5 rounded">DUAL-LINK CONCURRENT</span>
+</div>
+<!-- INTERFACE 1: Wi-Fi 7 BE200 -->
+<div class="p-space-sm bg-surface-container rounded mb-space-sm cache-chip cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[18px]">wifi_tethering</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-bold">Intel® Wi-Fi 7 BE200 320MHz</span>
+<span class="bg-tertiary-container/20 text-tertiary px-space-xs py-0.2 rounded font-label-sm text-label-sm font-semibold">PRIMARY (WLAN)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Model: BE200NGW (Tri-Band 2.4/5/6 GHz MLO)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-primary font-bold block">5,764 Mbps LINK</span>
+<span class="font-label-sm text-label-sm text-tertiary">Signal: -48 dBm (98%)</span>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs mt-space-sm pt-space-xs bg-surface-container-lowest p-space-xs rounded font-label-sm text-label-sm">
+<div>
+<span class="text-outline block">Protocol</span>
+<span class="text-on-surface font-bold">802.11be (Wi-Fi 7)</span>
+</div>
+<div>
+<span class="text-outline block">Bandwidth</span>
+<span class="text-on-surface font-bold">320 MHz Ultra</span>
+</div>
+<div>
+<span class="text-outline block">IPv4 Address</span>
+<span class="text-primary font-mono">192.168.1.150</span>
+</div>
+<div>
+<span class="text-outline block">MAC Address</span>
+<span class="text-on-surface font-mono">3C:7C:3F:8A:2B:1C</span>
+</div>
+</div>
+</div>
+<!-- INTERFACE 2: Marvell 10GbE Network Adapter -->
+<div class="p-space-sm bg-surface-container rounded mb-space-sm cache-chip cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]">lan</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-bold">Marvell AQtion AQC113CS 10GbE</span>
+<span class="bg-primary-container/20 text-primary px-space-xs py-0.2 rounded font-label-sm text-label-sm font-semibold">10G LAN</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Cat 6A Shielded • Auto-Negotiation Full-Duplex</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-primary font-bold block">10,000 Mbps</span>
+<span class="font-label-sm text-label-sm text-tertiary">PHY State: Sync</span>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs mt-space-sm pt-space-xs bg-surface-container-lowest p-space-xs rounded font-label-sm text-label-sm">
+<div>
+<span class="text-outline block">Jumbo Frame</span>
+<span class="text-on-surface font-bold">9014 Bytes MTU</span>
+</div>
+<div>
+<span class="text-outline block">Offload Engine</span>
+<span class="text-on-surface font-bold">TSO / LSO Active</span>
+</div>
+<div>
+<span class="text-outline block">IPv4 Address</span>
+<span class="text-primary font-mono">10.0.10.88</span>
+</div>
+<div>
+<span class="text-outline block">MAC Address</span>
+<span class="text-on-surface font-mono">00:1B:21:9A:88:41</span>
+</div>
+</div>
+</div>
+<!-- BLUETOOTH & I/O CONTROLLER -->
+<div class="p-space-xs bg-surface-container rounded flex items-center justify-between font-label-sm text-label-sm cache-chip cursor-pointer">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">bluetooth</span>
+<span class="text-on-surface font-medium">Intel® Wireless Bluetooth 5.4 LE Audio &amp; Broadcast Controller</span>
+</div>
+<span class="text-tertiary font-semibold">CONNECTED (4 Devices Paired)</span>
+</div>
+</div>
+<div class="pt-space-sm mt-space-sm flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>DNS: 1.1.1.1, 1.0.0.1 (DoH Encrypted)</span>
+<span class="text-tertiary">Realtime Packet Loss: 0.00%</span>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE SPECIFICATION SHEET & CERTIFIED AUDIT PREVIEW -->
+<div class="w-full bg-surface-container-lowest rounded p-space-lg mb-space-lg shadow-xl print:p-0 print:bg-white print:text-black motion-entry motion-card" style="--stagger: 8;">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md pb-space-md border-b border-surface-container-highest mb-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary print:text-black shadow-inner">
+<span class="material-symbols-outlined text-[28px] animate-pulse">verified</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-on-surface print:text-black font-bold">Diagnostics Certification Sheet</span>
+<span class="font-label-sm text-label-sm text-outline block">SpecCheck Automated DMI Profiler Hash: <strong class="text-primary font-mono print:text-black">SHA256:7e9b41a8c9032d88</strong></span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm print:hidden">
+<button class="motion-btn flex items-center gap-space-xs bg-surface-container-high hover:bg-surface-bright text-on-surface px-space-md py-space-xs rounded font-label-md text-label-md" id="toggle-details-btn" onclick="toggleDetails()">
+<span class="material-symbols-outlined text-[16px] transition-transform duration-300" id="toggle-icon">expand_more</span>
+<span id="toggle-text">Show Low-Level Registers</span>
+</button>
+<button class="motion-btn flex items-center gap-space-xs bg-primary text-on-primary px-space-md py-space-xs rounded font-label-md text-label-md font-bold uppercase shadow-[0_0_12px_rgba(0,240,255,0.4)]" onclick="window.print()">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Print Sheet</span>
+</button>
+</div>
+</div>
+<!-- SPECIFICATION TABLE -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-label-md text-label-md">
+<thead>
+<tr class="bg-surface-container-high text-outline print:bg-gray-200 print:text-black font-label-sm text-label-sm uppercase">
+<th class="py-space-xs px-space-md rounded-l">Subsystem</th>
+<th class="py-space-xs px-space-md">Component Specification</th>
+<th class="py-space-xs px-space-md">Topology / Identifier</th>
+<th class="py-space-xs px-space-md">Thermal / Status</th>
+<th class="py-space-xs px-space-md text-right rounded-r">Diagnostic Check</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high text-on-surface print:divide-gray-300 print:text-black">
+<tr class="hover:bg-surface-container-low transition-all duration-200 hover:translate-x-1">
+<td class="py-space-sm px-space-md font-semibold text-primary print:text-black">PROCESSOR</td>
+<td class="py-space-sm px-space-md">AMD Ryzen 9 7950X 16-Core / 32-Thread (5nm)</td>
+<td class="py-space-sm px-space-md font-mono text-outline">Socket AM5 • Fam 25 Mod 97 Stepping 2</td>
+<td class="py-space-sm px-space-md text-tertiary">48.2°C • 1.185V</td>
+<td class="py-space-sm px-space-md text-right"><span class="bg-tertiary-container/15 text-tertiary px-space-xs py-0.5 rounded font-label-sm text-label-sm font-bold badge-glow-green">PASS_100%</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-all duration-200 hover:translate-x-1">
+<td class="py-space-sm px-space-md font-semibold text-secondary print:text-black">MEMORY</td>
+<td class="py-space-sm px-space-md">64 GB DDR5-6000 G.Skill Trident Z5 RGB (4x 16GB)</td>
+<td class="py-space-sm px-space-md font-mono text-outline">DIMM_A1..B2 • CL30-38-38-96 EXPO-1</td>
+<td class="py-space-sm px-space-md text-tertiary">40.1°C Avg • 1.35V</td>
+<td class="py-space-sm px-space-md text-right"><span class="bg-tertiary-container/15 text-tertiary px-space-xs py-0.5 rounded font-label-sm text-label-sm font-bold badge-glow-green">ECC_NOMINAL</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-all duration-200 hover:translate-x-1">
+<td class="py-space-sm px-space-md font-semibold text-primary print:text-black">GRAPHICS</td>
+<td class="py-space-sm px-space-md">NVIDIA GeForce RTX 4090 OC (ASUS TUF) 24GB GDDR6X</td>
+<td class="py-space-sm px-space-md font-mono text-outline">PCIe 4.0 x16 • 16,384 CUDA Cores</td>
+<td class="py-space-sm px-space-md text-tertiary">41.5°C • 0 RPM</td>
+<td class="py-space-sm px-space-md text-right"><span class="bg-tertiary-container/15 text-tertiary px-space-xs py-0.5 rounded font-label-sm text-label-sm font-bold badge-glow-green">PASS_100%</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-all duration-200 hover:translate-x-1">
+<td class="py-space-sm px-space-md font-semibold text-tertiary print:text-black">STORAGE 1</td>
+<td class="py-space-sm px-space-md">Crucial T700 Gen5 NVMe M.2 4TB (12,400 MB/s Seq Read)</td>
+<td class="py-space-sm px-space-md font-mono text-outline">M.2_1 (CPU Direct PCIe 5.0 x4)</td>
+<td class="py-space-sm px-space-md text-tertiary">44.0°C • 100% Life</td>
+<td class="py-space-sm px-space-md text-right"><span class="bg-tertiary-container/15 text-tertiary px-space-xs py-0.5 rounded font-label-sm text-label-sm font-bold badge-glow-green">SMART_VERIFIED</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-all duration-200 hover:translate-x-1">
+<td class="py-space-sm px-space-md font-semibold text-tertiary print:text-black">STORAGE 2</td>
+<td class="py-space-sm px-space-md">Samsung Electronics 990 PRO NVMe 2TB (7,450 MB/s Seq Read)</td>
+<td class="py-space-sm px-space-md font-mono text-outline">M.2_2 (PCH PCIe 4.0 x4)</td>
+<td class="py-space-sm px-space-md text-tertiary">39.0°C • 99% Life</td>
+<td class="py-space-sm px-space-md text-right"><span class="bg-tertiary-container/15 text-tertiary px-space-xs py-0.5 rounded font-label-sm text-label-sm font-bold badge-glow-green">SMART_VERIFIED</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-all duration-200 hover:translate-x-1">
+<td class="py-space-sm px-space-md font-semibold text-outline print:text-black">WLAN LINK</td>
+<td class="py-space-sm px-space-md">Intel® Wi-Fi 7 BE200 320MHz Adapter (MLO Dual-Band Active)</td>
+<td class="py-space-sm px-space-md font-mono text-outline">PCI\VEN_8086&amp;DEV_272B</td>
+<td class="py-space-sm px-space-md text-tertiary">-48 dBm • 5,764 Mbps</td>
+<td class="py-space-sm px-space-md text-right"><span class="bg-tertiary-container/15 text-tertiary px-space-xs py-0.5 rounded font-label-sm text-label-sm font-bold badge-glow-green">ONLINE</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-all duration-200 hover:translate-x-1">
+<td class="py-space-sm px-space-md font-semibold text-outline print:text-black">10GbE NIC</td>
+<td class="py-space-sm px-space-md">Marvell AQtion AQC113CS 10GbE Network Adapter</td>
+<td class="py-space-sm px-space-md font-mono text-outline">PCIe 3.0 x4 • 10GBASE-T</td>
+<td class="py-space-sm px-space-md text-tertiary">10,000 Mbps Link</td>
+<td class="py-space-sm px-space-md text-right"><span class="bg-tertiary-container/15 text-tertiary px-space-xs py-0.5 rounded font-label-sm text-label-sm font-bold badge-glow-green">ONLINE</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- COLLAPSIBLE LOW-LEVEL REGISTERS & EXPANDED AUDIT INFO -->
+<div class="hidden mt-space-md pt-space-md border-t border-surface-container-highest print:block transition-all duration-300" id="extended-registers">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md font-label-sm text-label-sm">
+<div class="p-space-sm bg-surface-container rounded cache-chip">
+<span class="text-primary font-bold uppercase block mb-1">DMI / SMBIOS Topology</span>
+<p class="text-outline font-mono">DMI Version: 3.5.0<br/>UUID: 4A720E89-B63C-49F1-8B90-E5779031AC81<br/>Wake-up Type: Power Switch<br/>Chassis: Desktop Aluminum Monolith</p>
+</div>
+<div class="p-space-sm bg-surface-container rounded cache-chip">
+<span class="text-secondary font-bold uppercase block mb-1">PCIe Bus Tree Allocation</span>
+<p class="text-outline font-mono">Root Port 00:01.1 -&gt; Dev 01:00.0 (GPU x16 Gen4)<br/>Root Port 00:01.2 -&gt; Dev 02:00.0 (Crucial T700 x4 Gen5)<br/>Root Port 00:02.1 -&gt; Dev 03:00.0 (AQC113CS x4 Gen3)</p>
+</div>
+<div class="p-space-sm bg-surface-container rounded cache-chip">
+<span class="text-tertiary font-bold uppercase block mb-1">Security &amp; TPM Engine</span>
+<p class="text-outline font-mono">TPM 2.0 Manufacturer: AMD (PSP-FTPM)<br/>Secure Boot: ENABLED (Microsoft Windows Key)<br/>HVCI / Virtualization-Based Security: RUNNING</p>
+</div>
+</div>
+</div>
+<!-- REPORT FOOTER & QR VERIFICATION CODE -->
+<div class="mt-space-md pt-space-md border-t border-surface-container-highest flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<!-- SVG Micro Barcode / QR Simulation -->
+<div class="bg-white p-1 rounded motion-btn cursor-pointer shadow-sm">
+<svg fill="none" height="48" viewbox="0 0 48 48" width="48" xmlns="http://www.w3.org/2000/svg">
+<rect fill="white" height="48" width="48"></rect>
+<rect fill="black" height="16" width="16" x="4" y="4"></rect>
+<rect fill="white" height="10" width="10" x="7" y="7"></rect>
+<rect fill="black" height="6" width="6" x="9" y="9"></rect>
+<rect fill="black" height="16" width="16" x="28" y="4"></rect>
+<rect fill="white" height="10" width="10" x="31" y="7"></rect>
+<rect fill="black" height="6" width="6" x="33" y="9"></rect>
+<rect fill="black" height="16" width="16" x="4" y="28"></rect>
+<rect fill="white" height="10" width="10" x="7" y="31"></rect>
+<rect fill="black" height="6" width="6" x="9" y="33"></rect>
+<rect fill="black" height="4" width="4" x="24" y="24"></rect>
+<rect fill="black" height="4" width="4" x="32" y="24"></rect>
+<rect fill="black" height="4" width="4" x="40" y="24"></rect>
+<rect fill="black" height="8" width="4" x="24" y="32"></rect>
+<rect fill="black" height="4" width="8" x="36" y="32"></rect>
+<rect fill="black" height="4" width="8" x="32" y="40"></rect>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold print:text-black">Certified Profile Identifier</span>
+<span class="font-label-sm text-label-sm text-outline font-mono">AUTOSIGN-SPECCHECK-2026-99042</span>
+<span class="font-label-sm text-label-sm text-tertiary">Cryptographic Integrity Confirmed via specs.webvi.be</span>
+</div>
+</div>
+<div class="text-right font-label-sm text-label-sm text-outline">
+<span>Generated: <strong class="text-on-surface print:text-black">2026-03-01 10:14:22 UTC</strong></span>
+<span class="block">Workstation Profiler: SpecCheck Pro Edition</span>
+</div>
+</div>
+</div>
+<!-- JAVASCRIPT CONTROLLERS -->
+<script>
+    // Theme Switcher Controller with Framer Motion Spring Pill Animation
+    let currentThemeMode = 'dark'; // 'light' | 'dark' | 'auto'
+
+    function updateThemeUI(effectiveTheme) {
+      const htmlEl = document.documentElement;
+      const lightLogo = document.getElementById('webvibe-logo-light');
+      const darkLogo = document.getElementById('webvibe-logo-dark');
+
+      if (effectiveTheme === 'dark') {
+        htmlEl.classList.add('dark');
+        if (darkLogo && lightLogo) {
+          darkLogo.classList.remove('hidden');
+          lightLogo.classList.add('hidden');
+        }
+      } else {
+        htmlEl.classList.remove('dark');
+        if (darkLogo && lightLogo) {
+          lightLogo.classList.remove('hidden');
+          darkLogo.classList.add('hidden');
+        }
+      }
+    }
+
+    function setTheme(mode) {
+      currentThemeMode = mode;
+      const thumb = document.getElementById('theme-thumb');
+      const btnLight = document.getElementById('theme-btn-light');
+      const btnDark = document.getElementById('theme-btn-dark');
+      const btnAuto = document.getElementById('theme-btn-auto');
+
+      // Reset states
+      [btnLight, btnDark, btnAuto].forEach(b => {
+        b.classList.remove('active', 'text-on-primary-container');
+        b.classList.add('text-outline');
+        b.setAttribute('aria-checked', 'false');
+      });
+
+      let effectiveTheme = 'dark';
+
+      if (mode === 'light') {
+        thumb.style.transform = 'translateX(0px)';
+        thumb.style.backgroundColor = '#0068ed';
+        btnLight.classList.add('active', 'text-on-primary-container');
+        btnLight.classList.remove('text-outline');
+        btnLight.setAttribute('aria-checked', 'true');
+        effectiveTheme = 'light';
+      } else if (mode === 'dark') {
+        thumb.style.transform = 'translateX(28px)';
+        thumb.style.backgroundColor = '#00dbe9';
+        btnDark.classList.add('active', 'text-on-primary-container');
+        btnDark.classList.remove('text-outline');
+        btnDark.setAttribute('aria-checked', 'true');
+        effectiveTheme = 'dark';
+      } else if (mode === 'auto') {
+        thumb.style.transform = 'translateX(56px)';
+        thumb.style.backgroundColor = '#62ff96';
+        btnAuto.classList.add('active', 'text-on-primary-container');
+        btnAuto.classList.remove('text-outline');
+        btnAuto.setAttribute('aria-checked', 'true');
+        const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        effectiveTheme = systemPrefersDark ? 'dark' : 'light';
+      }
+
+      updateThemeUI(effectiveTheme);
+      showToast(`Switched theme mode to ${mode.toUpperCase()}`, 'palette');
+    }
+
+    // React to system color scheme changes if in 'auto' mode
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        if (currentThemeMode === 'auto') {
+          updateThemeUI(e.matches ? 'dark' : 'light');
+        }
+      });
+    }
+
+    // Live Hardware Poller / Natural Micro-fluctuation Simulator
+    let liveTickerActive = true;
+    
+    function initLiveTicker() {
+      setInterval(() => {
+        if (!liveTickerActive) return;
+
+        // Subtle CPU clock jitter
+        const cpuFreqEl = document.getElementById('cpu-freq');
+        if (cpuFreqEl) {
+          const baseClock = 4.82;
+          const jitter = (Math.random() * 0.22 - 0.08);
+          const current = (baseClock + jitter).toFixed(2);
+          cpuFreqEl.innerText = `${current} GHz`;
+        }
+
+        // Subtle GPU power jitter
+        const gpuPwrVal = document.getElementById('gpu-power-val');
+        const gpuPwrPct = document.getElementById('gpu-power-pct');
+        const gpuPwrBar = document.getElementById('gpu-power-bar');
+        if (gpuPwrVal && gpuPwrPct && gpuPwrBar) {
+          const baseW = 88;
+          const newW = Math.round(baseW + (Math.random() * 14 - 6));
+          const pct = ((newW / 450) * 100).toFixed(1);
+          gpuPwrVal.innerText = `${newW}W`;
+          gpuPwrPct.innerText = `${pct}%`;
+          gpuPwrBar.style.width = `${pct}%`;
+        }
+
+        // Random micro-activity on CPU core topology array
+        const randomCore = Math.floor(Math.random() * 16);
+        const bar = document.getElementById(`core-bar-${randomCore}`);
+        const val = document.getElementById(`core-val-${randomCore}`);
+        if (bar && val) {
+          const newPercent = Math.min(95, Math.max(10, Math.round(Math.random() * 85)));
+          bar.style.height = `${newPercent}%`;
+          const coreFreq = (4.4 + (newPercent / 100) * 1.1).toFixed(1);
+          val.innerText = `${coreFreq}G`;
+        }
+      }, 1600);
+    }
+
+    // Trigger Hardware Sweep with scanline sweep effect
+    function triggerRescan() {
+      liveTickerActive = false;
+      const spinner = document.getElementById('rescan-spinner');
+      const radar = document.getElementById('rescan-radar');
+      const timestamp = document.getElementById('scan-timestamp');
+      const cpuFreq = document.getElementById('cpu-freq');
+      const cpuTemp = document.getElementById('cpu-temp');
+      const cpuVolt = document.getElementById('cpu-volt');
+      const scanline = document.getElementById('scanline');
+
+      spinner.style.display = 'inline-block';
+      radar.style.display = 'none';
+
+      // Trigger radar scanline sweep
+      if (scanline) {
+        scanline.classList.remove('scanline-active');
+        void scanline.offsetWidth;
+        scanline.classList.add('scanline-active');
+      }
+
+      showToast('Initiating Direct-IO Sysfs Hardware Bus Sweep...', 'sync');
+
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        radar.style.display = 'inline-block';
+        
+        const newFreq = (4.85 + Math.random() * 0.32).toFixed(2);
+        const newTemp = (47.2 + Math.random() * 3.8).toFixed(1);
+        const newVolt = (1.180 + Math.random() * 0.015).toFixed(3);
+        
+        cpuFreq.innerText = newFreq + ' GHz';
+        cpuTemp.innerText = newTemp + ' °C';
+        cpuVolt.innerText = newVolt + ' V';
+
+        const now = new Date();
+        timestamp.innerText = 'Last scan: ' + now.toLocaleTimeString();
+
+        for (let i = 0; i < 16; i++) {
+          const cBar = document.getElementById(`core-bar-${i}`);
+          const cVal = document.getElementById(`core-val-${i}`);
+          if (cBar && cVal) {
+            const pct = Math.floor(15 + Math.random() * 75);
+            cBar.style.height = `${pct}%`;
+            cVal.innerText = (4.4 + (pct / 100) * 1.1).toFixed(1) + 'G';
+          }
+        }
+
+        showToast('SpecCheck Telemetry Refreshed • specs.webvi.be', 'check_circle');
+        liveTickerActive = true;
+      }, 950);
+    }
+
+    function triggerExport(formatName) {
+      showToast('Rendering ' + formatName + ' snapshot...', 'download');
+      setTimeout(() => {
+        showToast(formatName + ' generated successfully. Download started.', 'done_all');
+      }, 800);
+    }
+
+    function toggleDetails() {
+      const reg = document.getElementById('extended-registers');
+      const text = document.getElementById('toggle-text');
+      const icon = document.getElementById('toggle-icon');
+      
+      if (reg.classList.contains('hidden')) {
+        reg.classList.remove('hidden');
+        reg.style.animation = 'motionEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+        text.innerText = 'Hide Low-Level Registers';
+        icon.innerText = 'expand_less';
+      } else {
+        reg.classList.add('hidden');
+        text.innerText = 'Show Low-Level Registers';
+        icon.innerText = 'expand_more';
+      }
+    }
+
+    function showToast(message, iconName) {
+      const toast = document.getElementById('toast-banner');
+      const msg = document.getElementById('toast-message');
+      const icon = document.getElementById('toast-icon');
+
+      msg.innerText = message;
+      if (iconName) icon.innerText = iconName;
+
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      toast.style.animation = 'motionEntrance 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards';
+
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      initLiveTicker();
+    });
+  </script>
+</div></main>
+<!-- ENHANCED FOOTER WITH POWERED BY WEBVIBE BRAND LOGO -->
+<footer class="w-full bg-surface-container-lowest py-space-lg px-margin mt-margin shadow-[0_-1px_8px_rgba(0,0,0,0.3)] motion-entry" style="--stagger: 9;"><div class="flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex flex-wrap items-center gap-space-md font-label-sm text-label-sm text-outline"><div class="flex items-center gap-space-xs group"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container inline-block animate-ping"></span><span class="text-tertiary font-bold tracking-wider uppercase">SpecCheck Core</span><a class="text-primary hover:underline" href="https://specs.webvi.be" target="_blank">specs.webvi.be</a></div><span class="text-outline-variant">•</span><span>PCIe Gen5 Active</span><span class="text-outline-variant">•</span><span>Sampling Rate: 250ms</span></div>
+<!-- POWERED BY WEBVIBE BRAND BLOCK WITH DYNAMIC THEME LOGO -->
+<div class="flex items-center gap-space-sm"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Powered by</span><a class="inline-flex items-center group transition-transform duration-200 hover:scale-105" href="https://webvi.be" rel="noopener noreferrer" target="_blank" title="WebVibe Technologies"><img alt="WebVibe" class="webvibe-logo-img h-6 sm:h-7 w-auto object-contain transition-opacity duration-300 hidden" id="webvibe-logo-light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg_YiOgP5Ed-mXUYy90THm_wWuqlm_BhFabwbv3mFLvBJ4T6B_z40GBUVm9uwSri2eooCdYYD7e5ndDhSnaXlYgtc9qNOn6LS6KumBDrQQ9uNiOkzMggdpu7Cz7ykBS6gWRNHOf9zNaG1wMGiF4BJrMYsDZdAOTinn5KY-J32fA31q91pFvguWg3pwdTbS2EdPxcq8EtJxjd0rrTZ3FOL1k3jxxuMRHv5mwDaPf9MuvQPOAHtF04TbiA"/><img alt="WebVibe" class="webvibe-logo-img h-6 sm:h-7 w-auto object-contain transition-opacity duration-300" id="webvibe-logo-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVtqGVjEs7KHFL84rTkw9rd0dcPEjGIrXJLNmwkd_WDLOqAr2UWlBYVtknf9tmpSTvzPV-Wai2FWMHP3_64lwSuwgEKGBXGgSE-lwKidWUV1FTmXsfFaRVvmb_rqk1_egYmAoM2M2DN1eUPW-WZ75qrv0wijhGJy_IDEzzvylbf2LrF2gLa1bvA75UqDHjkeOeZXQs_OBLz3QkW5I3UwmR2_aO-qco3_PeabWn8WxKRQoYiI_zFtHpqg"/></a></div><div class="font-label-sm text-label-sm text-outline-variant">© 2026 SpecCheck. Powered by WebVibe. All rights reserved.</div></div></footer></body></html>

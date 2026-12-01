@@ -1,0 +1,8 @@
+{
+  "name": "SpecCheck ",
+  "description": "High-density hardware diagnostics dashboard and system profiler with live telemetry, DMI/SMBIOS inspection, browser hardware probing, and exportable certification reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
